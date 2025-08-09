@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoCab - Profile</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* HEADER */
+    .navbar {
+      background: #ffcc00;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .navbar .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .navbar nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+    }
+
+    /* PROFILE SECTION */
+    .profile-container {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .profile-container img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffcc00;
+      margin-bottom: 1rem;
+    }
+    .profile-container h2 {
+      margin-bottom: 0.5rem;
+    }
+    .profile-container p {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .profile-container .info {
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .info label {
+      font-weight: bold;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .edit-btn {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.2rem;
+      background: #ffcc00;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .edit-btn:hover {
+      background: #e6b800;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">🚖 GoCab</div>
+    <nav>
+      <a href="book-ride.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="index.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- PROFILE SECTION -->
+  <div class="profile-container">
+    <img src="assets/profile.png" alt="User Profile">
+    <h2>John Doe</h2>
+    <p>Member since Jan 2025</p>
+
+    <div class="info">
+      <label>Email:</label>
+      <span>johndoe@example.com</span>
+
+      <label>Phone:</label>
+      <span>+91 98765*</span>
+
+      <label>Preferred Ride Type:</label>
+      <span>Standard</span>
+    </div>
+
+    <button class="edit-btn">Edit Profile</button>
+  </div>
+
+</body>
+</html>

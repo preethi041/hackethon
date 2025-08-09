@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ride Booking - GoCab</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background: #f8f9fa;
+    color: #333;
+    background-image:url("https://sdmntprnorthcentralus.oaiusercontent.com/files/00000000-d3b8-622f-97e9-96784624556a/raw?se=2025-08-09T13%3A17%3A24Z&sp=r&sv=2024-08-04&sr=b&scid=d0fd4ee9-09c8-5814-a424-39f6e722dd3a&skoid=c953efd6-2ae8-41b4-a6d6-34b1475ac07c&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-09T08%3A46%3A41Z&ske=2025-08-10T08%3A46%3A41Z&sks=b&skv=2024-08-04&sig=ykquasqDTCs7a2lAXtxVLTqlVBrchcaRmksHvpgZvt0%3D");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* HEADER */
+  .navbar {
+    background: #ffcc00;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .navbar .logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .navbar nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+  }
+
+  /* BOOKING SECTION */
+  .booking-section {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .booking-section h1 {
+    margin-bottom: 1rem;
+    color: white;
+  }
+
+  .booking-form {
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .booking-form input,
+  .booking-form select {
+    padding: 0.7rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  .booking-form button {
+    padding: 0.8rem;
+    background: #ffcc00;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .booking-form button:hover {
+    background: #e6b800;
+  }
+
+  /* FEATURES */
+  .features {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .feature-card {
+    background: white;
+    padding: 1rem;
+    text-align: center;
+    width: 250px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .feature-card img {
+    width: 50px;
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card h3 {
+    margin-bottom: 0.3rem;
+  }
+
+  /* RIDE TYPE IMAGES */
+  /* RIDE TYPE IMAGES */
+  .ride-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+
+  .ride-option {
+    flex: 0 0 auto;
+    /* Prevents stretching */
+    text-align: center;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .ride-option:hover {
+    transform: scale(1.05);
+  }
+
+  .ride-option img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+
+  .ride-option p {
+    margin-top: 8px;
+    font-weight: bold;
+  }
+
+  .input-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    /* or fixed width like 400px */
+    max-width: 400px;
+    /* optional */
+  }
+
+  .input-icon-wrapper input {
+    width: 100%;
+    padding-left: 30px;
+    /* space for icon */
+    height: 35px;
+    /* adjust as needed */
+    font-size: 16px;
+  }
+
+  .input-icon-wrapper .fa-location-dot,
+  .input-icon-wrapper .fa-circle-dot {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    pointer-events: none;
+    /* so icon doesn't block input clicks */
+  }
+</style>
+
+<body>
+  <script>
+    function selectRide(element, type) {
+      document.querySelectorAll('.ride-option').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      document.getElementById('rideType').value = type;
+    }
+  </script>
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">🚖 GoRide</div>
+    <nav>
+      <a href="book-ride.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<script>
+  function logout() {
+    // Clear any saved user login data
+    localStorage.removeItem("userLoggedIn");
+    sessionStorage.clear();
+
+    // Redirect to login page
+    window.location.href = "index.html";
+  }
+</script>
+  
+  <!-- HERO / BOOKING SECTION -->
+  <section class="booking-section">
+    <h1>Book Your Ride</h1>
+    <form class="booking-form">
+      <label>Pickup Location</label>
+      <div class="input-icon-wrapper">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" placeholder="Enter pickup location" required />
+      </div>
+
+      <label>Drop Location</label>
+      <div class="input-icon-wrapper">
+        <i class="fa-solid fa-circle-dot"></i>
+        <input type="text" placeholder="Enter drop location" required />
+      </div>
+
+      <label>Ride Type</label>
+      <div class="ride-options">
+        <div class="ride-option active" onclick="selectRide(this, 'Car')">
+          <img
+            src="https://rapido-app-assets-staging.storage.googleapis.com/c9bf4e04eeb9f9e5a52c55a143d095c5_1738146120477.webp "
+            width=100% height=120px alt="Car">
+          <p>Bike</p>
+        </div>
+        <div class="ride-option" onclick="selectRide(this, 'Bike')">
+          <img
+            src="https://rapido-app-assets-staging.storage.googleapis.com/baa331808b70d22c33bdcb6e96c3a104_1738146204279.webp"
+            alt="Bike">
+          <p>Auto</p>
+        </div>
+        <div class="ride-option" onclick="selectRide(this, 'Auto')">
+          <img
+            src="https://rapido-app-assets-staging.storage.googleapis.com/dd03f189ce375502079087fa3688f981_1738146314270.webp"
+            alt="Auto">
+          <p>Car</p>
+        </div>
+      </div>
+      <input type="hidden" name="rideType" id="rideType" value="Car">
+
+      <button type="submit" formaction="ride-results.html">Find Rides</button>
+
+    </form>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="features">
+    <div class="feature-card">
+      <img src="https://www.pngkey.com/png/full/136-1362768_gps-tracking-system-gps-icon-png-yellow.png" alt="Track" />
+      <h3>Real-Time Tracking</h3>
+      <p>See your driver’s location instantly.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://image.pngaaa.com/900/6059900-middle.png" alt="Payment" />
+      <h3>Multiple Payments</h3>
+      <p>Pay via card, UPI, wallet, or cash.</p>
+    </div>
+    <div class="feature-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyaBrx8tfRHm_tX9jH9ThjeB7n01bM78OEuw&s"
+        alt="Safety" />
+      <h3>Safety First</h3>
+      <p>SOS button & verified drivers.</p>
+    </div>
+  </section>
+
+</body>
+
+</html>

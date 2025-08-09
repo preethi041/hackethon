@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoCab - Signup</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      height: 100vh;
+      background: url('https://sdmntprwestus2.oaiusercontent.com/files/00000000-fc7c-61f8-a745-820fdbb1c640/raw?se=2025-08-09T10%3A58%3A37Z&sp=r&sv=2024-08-04&sr=b&scid=778a4fb1-618f-5777-8cf9-0b3eb7c9fa80&skoid=b64a43d9-3512-45c2-98b4-dea55d094240&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-09T08%3A55%3A14Z&ske=2025-08-10T08%3A55%3A14Z&sks=b&skv=2024-08-04&sig=cUT0eFhcW5GF6X/UILlqaD6tws7apblsEoHX6eRlv5o%3D') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+      
+
+    }
+    
+    .quote {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: bold;
+      text-align: center;
+      max-width: 600px;
+    }
+    .signup-box {
+      background: rgba(0,0,0,0.6);
+      padding: 2rem;
+      border-radius: 8px;
+      width: 300px;
+      text-align: center;
+    }
+    .signup-box h2 {
+      margin-bottom: 1rem;
+    }
+    .signup-box input {
+      width: 100%;
+      padding: 0.7rem;
+      margin: 0.5rem 0;
+      border: none;
+      border-radius: 5px;
+    }
+    .signup-box button {
+      width: 100%;
+      padding: 0.8rem;
+      background: #ffcc00;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .signup-box button:hover {
+      background: #e6b800;
+    }
+    .login-link {
+      margin-top: 1rem;
+      display: block;
+      color: #ffcc00;
+      text-decoration: none;
+    }
+    .login-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quote">"Join GoCab today – Your ride, your way!"</div>
+
+  <div class="signup-box">
+    <h2>Create Account</h2>
+    <form action="index.html" method="get">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Signup</button>
+    </form>
+
+    <!-- Back to login -->
+    <a href="index.html" class="login-link">Already have an account? Login</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoCab - Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column;
+      color: white; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); overflow: hidden;
+    }
+    .bg-carousel {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; background-size: cover; background-position: center;
+      animation: carousel 15s infinite;
+    }
+    @keyframes carousel {
+      0% { background-image: url('https://commercialvehicle.in/wp-content/uploads/2024/04/Rapido-all-services-1-1.jpg'); }
+      33% { background-image: url('https://images.yourstory.com/cs/2/d99b1110116911ed9e63f54395117598/Rapido-04-1705071387363.png?mode=crop&crop=faces&ar=16%3A9&format=auto&w=1920&q=75'); }
+      66% { background-image: url('https://rapido-app-assets-staging.storage.googleapis.com/7bfb291ed6fd8fef3949b695f66f0441_1738146457741.webp'); }
+      100% { background-image: url('https://commercialvehicle.in/wp-content/uploads/2024/04/Rapido-all-services-1-1.jpg'); }
+    }
+    .quote { font-size: 1.5rem; margin-bottom: 1rem; font-weight: bold; text-align: center; max-width: 600px; }
+    .login-box {
+      background: rgba(0, 0, 0, 0.6); padding: 2rem; border-radius: 8px; width: 300px; text-align: center;
+    }
+    .login-box h2 { margin-bottom: 1rem; }
+    .login-box input {
+      width: 100%; padding: 0.7rem; margin: 0.5rem 0; border: none; border-radius: 5px;
+    }
+    .login-box button {
+      width: 100%; padding: 0.8rem; background: #ffcc00; border: none; border-radius: 5px;
+      font-weight: bold; cursor: pointer;
+    }
+    .login-box button:hover { background: #e6b800; }
+    .signup-link {
+      margin-top: 1rem; display: block; color: #ffcc00; text-decoration: none;
+    }
+    .signup-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Carousel -->
+  <div class="bg-carousel"></div>
+
+  <div class="quote">"Your journey begins with one click – let's ride together!"</div>
+
+  <div class="login-box">
+    <h2>Login to GoRide</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <a href="signup.html" class="signup-link">Don’t have an account? Sign Up</a>
+  </div>
+
+  <script>
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  // Email format check
+  let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Password check: at least 6 chars & contains a number
+  let passwordPattern = /^(?=.*\d).{6,}$/;
+
+  if (!emailPattern.test(email)) {
+    alert("Please enter a valid email address!");
+    return;
+  }
+
+  if (!passwordPattern.test(password)) {
+    alert("Password must be at least 6 characters long and contain a number!");
+    return;
+  }
+
+  // If both conditions pass → success
+  alert("✅ Login Successful!");
+  window.location.href = "book-ride.html"; // Redirect after success
+});
+</script>
+
+</body>
+</html>
